@@ -15,6 +15,11 @@ import {
   validateEnquiryForm,
 } from './content-helpers';
 import type { CollectionPiece } from '../content/types';
+import {
+  assertNoDemoContentForRelease,
+  collectDemoItems,
+  isProductionReleaseFlag,
+} from './demo-guard';
 
 test('resolveConfirmedText shows marker in dev and hides in production', () => {
   const devEmpty = resolveConfirmedText('', 'Studio hours', false);
@@ -186,4 +191,31 @@ test('getNextHotspotIndex cycles cleanly for keyboard navigation', () => {
   assert.equal(getNextHotspotIndex(0, 3, 'prev'), 2);
   assert.equal(getNextHotspotIndex(1, 3, 'first'), 0);
   assert.equal(getNextHotspotIndex(0, 3, 'last'), 2);
+});
+
+test('demo guard allows preview builds and fails when production release flag is active with demo items', () => {
+  const demoItems = collectDemoItems();
+  assert.ok(demoItems.length > 0, 'Expected preview demo items to be detected');
+
+  assert.equal(isProductionReleaseFlag({}), false);
+  assert.equal(isProductionReleaseFlag({ KCC_PRODUCTION_RELEASE: 'true' }), true);
+  assert.equal(isProductionReleaseFlag({ PRODUCTION_RELEASE: 'true' }), true);
+
+  // Preview build (no release flag) must NOT throw
+  assert.doesNotThrow(() => assertNoDemoContentForRelease({}, demoItems));
+
+  // Production release build WITH remaining demo items MUST throw
+  assert.throws(
+    () =>
+      assertNoDemoContentForRelease(
+        { KCC_PRODUCTION_RELEASE: 'true' },
+        demoItems
+      ),
+    /Production Release Guard/
+  );
+
+  // Production release build with ZERO remaining demo items must pass
+  assert.doesNotThrow(() =>
+    assertNoDemoContentForRelease({ KCC_PRODUCTION_RELEASE: 'true' }, [])
+  );
 });

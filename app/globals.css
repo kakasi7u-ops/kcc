@@ -7,6 +7,7 @@
   --hingula: #8E1F1B;
   --hingula-deep: #731814;
   --kala: #17120F;
+  --kala-soft: #221B16;
   --kala-muted: #524842;
   --kala-rule: rgba(23, 18, 15, 0.22);
   --sankha-rule: rgba(239, 237, 230, 0.28);
@@ -15,11 +16,13 @@
   --neela-deep: #172347;
   --patra: #3F5A3A;
 
-  /* Fluid Type Scale */
-  --text-display: clamp(2.25rem, 4.4vw, 4rem);
-  --text-h1-inner: clamp(2rem, 3.6vw, 3.25rem);
-  --text-h2: clamp(1.5rem, 2.5vw, 2.25rem);
-  --text-h3: clamp(1.2rem, 1.6vw, 1.5rem);
+  /* Fluid Type Scale (Phase 6A monumental Eczar display + calm Anek Latin body) */
+  --text-display-hero: clamp(3rem, 8vw, 8rem);
+  --text-display-section: clamp(2.75rem, 6.2vw, 6rem);
+  --text-display: clamp(2.5rem, 5.2vw, 4.75rem);
+  --text-h1-inner: clamp(2.25rem, 4.4vw, 3.75rem);
+  --text-h2: clamp(1.75rem, 3vw, 2.75rem);
+  --text-h3: clamp(1.25rem, 1.75vw, 1.625rem);
   --text-body: clamp(1.0625rem, 0.98rem + 0.25vw, 1.125rem);
   --text-small: 0.9375rem;
   --text-caption: 0.875rem;
@@ -79,6 +82,7 @@
   --color-hingula: var(--hingula);
   --color-hingula-deep: var(--hingula-deep);
   --color-kala: var(--kala);
+  --color-kala-soft: var(--kala-soft);
   --color-kala-muted: var(--kala-muted);
   --color-haritala: var(--haritala);
   --color-neela: var(--neela);
@@ -104,6 +108,15 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Very subtle handwoven cloth / patta grain on sankha surfaces */
+.surface-sankha-grain {
+  background-color: var(--sankha);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.036'/%3E%3Cpath d='M0 20h120M0 60h120M0 100h120M20 0v120M60 0v120M100 0v120' stroke='%2317120F' stroke-opacity='0.018' stroke-width='0.6'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 120px 120px;
+}
+
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   text-wrap: balance;
@@ -116,6 +129,16 @@ h1, h2, h3, h4 {
 
 .prose-measure {
   max-width: 68ch;
+}
+
+/* Hide scrollbars cleanly on horizontal touch snap rails without disabling scrolling */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Accessible focus rings: dark-on-light uses hingula/kala; light-on-dark uses haritala */

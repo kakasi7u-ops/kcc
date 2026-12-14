@@ -9,16 +9,19 @@ interface ArtworkFrameProps {
   /** Required sizes attribute for next/image optimization */
   sizes?: string;
   priority?: boolean;
-  /** 'light' sits on sankha ground; 'dark' sits on hingula/neela grounds */
+  /** 'light' sits on sankha ground; 'dark' sits on hingula/kala/neela grounds */
   surface?: 'light' | 'dark';
   compact?: boolean;
+  /** Show quiet "Reference image, not KCC work" caption when image.isReferenceDemo is true */
+  showReferenceNotice?: boolean;
+  imageClassName?: string;
   className?: string;
 }
 
 /**
- * Displays a real photograph via next/image when `image.src` is provided,
- * or a plain, labelled, square-cornered placeholder frame with exact aspect ratio
- * and alt description (zero fabricated or stock imagery).
+ * Displays photography via next/image with crisp square museum corners,
+ * optional focal object-position, and explicit "Reference image, not KCC work"
+ * captioning for preview reference assets in /public/demo.
  */
 export default function ArtworkFrame({
   image,
@@ -27,6 +30,8 @@ export default function ArtworkFrame({
   priority = false,
   surface = 'light',
   compact = false,
+  showReferenceNotice = true,
+  imageClassName = '',
   className = '',
 }: ArtworkFrameProps) {
   const ratio = aspectRatio ?? image.aspectRatio ?? '3 / 4';
@@ -35,8 +40,8 @@ export default function ArtworkFrame({
 
   const bgClass =
     surface === 'dark'
-      ? 'bg-hingula-deep text-sankha border-sankha/30'
-      : 'bg-sankha-deep text-kala border-kala/20';
+      ? 'bg-kala-soft text-sankha border-sankha/20'
+      : 'bg-sankha-deep text-kala border-kala/15';
 
   const mutedClass =
     surface === 'dark' ? 'text-sankha/80' : 'text-kala-muted';
@@ -47,15 +52,29 @@ export default function ArtworkFrame({
       style={{ aspectRatio: ratio }}
     >
       {hasRealImage ? (
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          priority={priority}
-          sizes={sizes}
-          referrerPolicy="no-referrer"
-          className="object-cover"
-        />
+        <>
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            priority={priority}
+            sizes={sizes}
+            referrerPolicy="no-referrer"
+            style={
+              image.objectPosition
+                ? { objectPosition: image.objectPosition }
+                : undefined
+            }
+            className={`object-cover ${imageClassName}`}
+          />
+          {image.isReferenceDemo && showReferenceNotice && (
+            <span
+              className="pointer-events-none absolute right-2.5 bottom-2.5 bg-kala/78 px-2 py-0.5 text-[11px] leading-tight text-sankha/95"
+            >
+              Reference image, not KCC work
+            </span>
+          )}
+        </>
       ) : (
         <div
           role="img"
@@ -65,9 +84,7 @@ export default function ArtworkFrame({
           }`}
         >
           <div className="flex items-start justify-between gap-3">
-            <span
-              className={`text-sm font-medium ${mutedClass}`}
-            >
+            <span className={`text-sm font-medium ${mutedClass}`}>
               {roleLabel}
             </span>
             <span
@@ -91,7 +108,9 @@ export default function ArtworkFrame({
             />
             <p
               className={`${
-                compact ? 'text-xs leading-snug line-clamp-2' : 'text-sm sm:text-base leading-relaxed max-w-[34ch]'
+                compact
+                  ? 'text-xs leading-snug line-clamp-2'
+                  : 'text-sm sm:text-base leading-relaxed max-w-[34ch]'
               } ${mutedClass}`}
             >
               {image.alt}
@@ -99,9 +118,7 @@ export default function ArtworkFrame({
           </div>
 
           <div className="flex items-center justify-between gap-2">
-            <span className={`text-xs ${mutedClass}`}>
-              Photograph frame
-            </span>
+            <span className={`text-xs ${mutedClass}`}>Photograph frame</span>
           </div>
         </div>
       )}

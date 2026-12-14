@@ -4,7 +4,13 @@ import './globals.css';
 import SmoothScrollProvider from '@/components/SmoothScrollProvider';
 import SiteNavbar from '@/components/SiteNavbar';
 import SiteFooter from '@/components/SiteFooter';
+import DemoPreviewBadge from '@/components/DemoPreviewBadge';
 import { siteConfig } from '@/content/site';
+import {
+  assertNoDemoContentForRelease,
+  hasDemoContent,
+} from '@/lib/demo-guard';
+import { getScannedOrnamentAssets } from '@/lib/ornament-server';
 
 const eczar = Eczar({
   subsets: ['latin'],
@@ -60,21 +66,30 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  // Enforce production release guard only when KCC_PRODUCTION_RELEASE=true
+  assertNoDemoContentForRelease();
+  const showDemoBadge = hasDemoContent();
+  const ornaments = getScannedOrnamentAssets();
+
   return (
     <html
       lang="en"
       className={`${eczar.variable} ${anekLatin.variable} ${anekOdia.variable}`}
     >
-      <body suppressHydrationWarning className="min-h-screen flex flex-col">
+      <body
+        suppressHydrationWarning
+        className="surface-sankha-grain min-h-screen flex flex-col"
+      >
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
         <SmoothScrollProvider>
-          <SiteNavbar />
-          <main id="main-content" className="flex-1 pt-[56px] lg:pt-[96px]">
+          <SiteNavbar ornamentStripUrl={ornaments.horizontalStripUrl} />
+          <main id="main-content" className="flex-1 pt-[70px] lg:pt-[98px]">
             {children}
           </main>
-          <SiteFooter />
+          <SiteFooter ornamentStripUrl={ornaments.horizontalStripUrl} />
+          {showDemoBadge && <DemoPreviewBadge />}
         </SmoothScrollProvider>
       </body>
     </html>

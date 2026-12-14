@@ -7,27 +7,32 @@ export const BRAND_NAME = 'KCC – Kalinga Craft and Cousin' as const;
 
 /**
  * Client facts for KCC.
- * Leave unknown values as empty strings ('') or undefined.
- * In development, missing fields display "[To be confirmed: ...]".
- * In production, blocks with missing fields are hidden automatically.
+ * Preview fields below use restrained sample copy flagged `demo: true`.
+ * Production release builds (`KCC_PRODUCTION_RELEASE=true`) fail while `demo: true` remains.
+ * Never invent phone numbers, street numbers, prices, awards, testimonials, or artisan names.
  */
 export const siteConfig: SiteConfig = {
   brandName: BRAND_NAME,
   shortMark: 'KCC',
   city: 'Bhubaneswar',
   state: 'Odisha',
-  heroHeadline: 'Hand-painted Patachitra sarees and paintings',
-  heroIntro: '',
+  heroHeadline: 'Patachitra, painted to wear and keep',
+  heroIntro:
+    'Hand-painted sarees and cloth paintings from Bhubaneswar, Odisha — shown in full detail so you can read every border and motif before visiting in person.',
   heroPieceSlug: 'saree-sample-01',
   featuredReadSareeSlug: 'saree-sample-01',
-  studioNote: '',
+  studioNote:
+    'Each saree and painting is viewed in natural daylight in Bhubaneswar or discussed directly over WhatsApp. No online cart or fixed catalogue checkout.',
+  demo: true,
   contact: {
     whatsappNumber: '',
     phoneDisplay: '',
     phoneHref: '',
     email: '',
-    address: '',
-    hours: '',
+    address:
+      'Bhubaneswar, Odisha — viewing room street address shared upon enquiry (sample preview text)',
+    hours:
+      'Tuesday to Sunday, 11:00 am – 7:00 pm · Private viewings by message (sample preview hours)',
     coordinates: undefined,
   },
   social: [],

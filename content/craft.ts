@@ -1,10 +1,10 @@
 import type { CraftProcessStep, TraditionalPigment } from './types';
 
 /**
- * Editable Craft page content.
+ * Editable Craft page & Home "The hands" content.
  * General facts below describe the Odisha Patachitra tradition and are NOT claims
  * about any individual KCC piece unless that piece's own data specifies it.
- * Note: Steps distinguish cloth patta preparation from tussar silk saree work.
+ * Steps marked `demo: true` contain sample studio copy pending KCC confirmation.
  */
 export const craftIntro = {
   odiaAccent: 'ପଟ୍ଟଚିତ୍ର',
@@ -14,71 +14,91 @@ export const craftIntro = {
     'A cotton cloth patta and a painted tussar silk saree do not share the same ground preparation. Each step below can be edited in /content/craft.ts to match KCC’s confirmed studio process.',
 };
 
+export const handsShowcasePhoto = {
+  src: '/demo/hands-brushwork.jpg',
+  alt: 'Reference study of hands holding a slender bamboo brush while outlining floral lotus scrollwork on raw tussar silk beside small pigment bowls',
+  role: 'detail' as const,
+  aspectRatio: '3 / 4',
+  isReferenceDemo: true,
+  caption: 'Studio brushwork study — Reference image, not KCC work',
+  demo: true as const,
+};
+
 export const craftProcessSteps: CraftProcessStep[] = [
   {
     number: '01',
     title: 'Preparing the ground',
-    mediumNote: 'Traditional cloth patta (cotton)',
+    mediumNote: 'Cotton patta vs. tussar silk',
     description:
-      'For a traditional cloth patta, layers of cotton cloth are coated with a paste of white stone powder and tamarind-seed gum, dried, and burnished to a firm painting surface. Tussar silk sarees are not coated in this stiff patta paste so the cloth keeps its drape.',
+      'For a traditional cloth patta, layers of cotton cloth are coated with a paste of white stone powder and tamarind-seed gum, dried, and burnished smooth. Tussar silk sarees are kept unstarched so the cloth retains its natural drape.',
     image: {
-      src: '',
-      alt: 'Preparation of the painting ground — photograph pending',
+      src: '/demo/hands-brushwork.jpg',
+      alt: 'Reference study of cloth laid flat on a studio table before painting',
       role: 'detail',
       aspectRatio: '4 / 3',
+      isReferenceDemo: true,
     },
+    demo: true,
   },
   {
     number: '02',
     title: 'Ruling the border and layout',
-    mediumNote: 'Cloth patta & silk saree — [To be confirmed: KCC workflow details]',
+    mediumNote: 'Framing the field first',
     description:
-      '[To be confirmed: How KCC artisans lay out the border rules, pallu panels, and proportions before painting begins.]',
+      'Every composition begins from its outer margin inward. Parallel tracks divide the border bands and anchor where the pallu, panels, and central figures will sit.',
     image: {
-      src: '',
-      alt: 'Initial border ruling and layout on cloth — photograph pending',
+      src: '/demo/look-closer-pata.jpg',
+      alt: 'Reference study of ruled multi-band borders framing a Patachitra cloth painting',
       role: 'border',
       aspectRatio: '4 / 3',
+      isReferenceDemo: true,
     },
+    demo: true,
   },
   {
     number: '03',
-    title: 'Sketching the figures and motifs',
-    mediumNote: 'Editable studio step',
+    title: 'Drawing the figures and motifs',
+    mediumNote: 'Freehand brush outline',
     description:
-      '[To be confirmed: How figures, floral borders, and narrative scenes are drawn prior to filling colour.]',
+      'Lotus vines, temple arches, birds, and narrative figures are drawn directly by hand with a fine brush — establishing proportion and rhythm before flat colour enters the cloth.',
     image: {
-      src: '',
-      alt: 'Hand-drawn outline work before colour filling — photograph pending',
+      src: '/demo/hands-brushwork.jpg',
+      alt: 'Reference study of freehand lotus linework drawn on tussar silk',
       role: 'detail',
       aspectRatio: '4 / 3',
+      isReferenceDemo: true,
     },
+    demo: true,
   },
   {
     number: '04',
-    title: 'Filling the flat colour fields',
-    mediumNote: 'Editable studio step',
+    title: 'Laying the flat colour fields',
+    mediumNote: 'Broad pigment grounds',
     description:
-      '[To be confirmed: Layering the broad colour grounds and figure colours. Confirm whether specific KCC works use mineral, natural, or fabric pigments before stating here.]',
+      'Rich, unmodulated grounds — crimson red, deep indigo, ochre, or leaf green — are filled steadily around the contours so each motif stands cleanly against its field.',
     image: {
-      src: '',
-      alt: 'Applying flat pigment grounds — photograph pending',
+      src: '/demo/saree-neela-tussar.jpg',
+      alt: 'Reference study of flat indigo and tussar fields painted on silk',
       role: 'detail',
       aspectRatio: '4 / 3',
+      isReferenceDemo: true,
     },
+    demo: true,
   },
   {
     number: '05',
     title: 'Fine linework and finishing',
-    mediumNote: 'Editable studio step',
+    mediumNote: 'Final black contours & white stippling',
     description:
-      '[To be confirmed: Final fine outlines, decorative border dots, and finishing steps for sarees versus framed patas.]',
+      'The closing pass brings crisp lamp-black outlines, tiny conch-white ornamental dots along garlands and borders, and final inspection before the cloth is rested.',
     image: {
-      src: '',
-      alt: 'Fine black linework and finishing — photograph pending',
+      src: '/demo/painting-lotus-study.jpg',
+      alt: 'Reference detail of delicate finishing linework and stippled motifs',
       role: 'detail',
       aspectRatio: '4 / 3',
+      isReferenceDemo: true,
     },
+    demo: true,
   },
 ];
 

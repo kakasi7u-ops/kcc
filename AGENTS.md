@@ -1,6 +1,6 @@
 # AGENTS.md — KCC – Kalinga Craft and Cousin
 
-Authoritative project rules, anti-hallucination constraints, design system, and engineering standards for every step of this repository.
+Authoritative project rules, anti-hallucination constraints, design system, and engineering standards for every step of this repository. Updated for **Phase 6A (Art Direction Overhaul)**.
 
 ---
 
@@ -28,11 +28,18 @@ Authoritative project rules, anti-hallucination constraints, design system, and 
 
 ---
 
-## 3. Anti-Hallucination Rules (Highest Priority)
+## 3. Anti-Hallucination & Demo Content Rules (Highest Priority — Updated Phase 6A)
 
-1. **Client facts come only from `/content` files filled by the user.** Never invent artisan names, villages, prices, years, awards, certifications, GI claims, testimonials, statistics, addresses, phone numbers, map coordinates, or social links.
-2. **Missing values**: Render a visible `[To be confirmed: ...]` marker in development (`process.env.NODE_ENV !== 'production'`) and hide that entire block in production.
-3. **No fabricated or stock imagery**: Never generate, draw, or pull stock images of Patachitra, sarees, or artisans. Use plain labelled placeholder frames with correct aspect ratios and `alt` fields until real client photography is supplied.
+1. **Client facts come only from `/content` files filled by the user.** Never invent prices, awards, certifications, GI claims, testimonials, people's names, statistics, street numbers, phone numbers, map coordinates, or social links.
+2. **Preview demo copy & production release guard**:
+   - During art-direction preview, `[To be confirmed]` placeholders are replaced by restrained, natural sample copy explicitly flagged `demo: true`.
+   - Show one small `"Demo content"` badge in preview whenever any `demo: true` item exists.
+   - **Production release guard**: Running a production release build (`KCC_PRODUCTION_RELEASE=true next build` / `npm run build:release`) MUST fail while any `demo: true` item remains in `/content`. Standard preview `next build` passes without the release flag.
+3. **Reference demo photography (`/public/demo` & `/content/credits.ts`)**:
+   - Reference preview images live in `/public/demo/` and are recorded with author, license, and source in `/content/credits.ts`.
+   - Display a public reference credits list and clearly mark every demo photograph `"Reference image, not KCC work"`.
+   - **Never** caption a person or artisan hands in a demo photograph as KCC's artisan.
+   - Replace every `/public/demo/` file with verified client photography before production release.
 4. **Permitted general facts about the Patachitra tradition** (never present these as claims about specific KCC pieces):
    - *patta* means cloth, *chitra* means picture.
    - An Odisha tradition closely linked to Jagannath culture of Puri and the craft village Raghurajpur.
@@ -45,41 +52,43 @@ Authoritative project rules, anti-hallucination constraints, design system, and 
 
 ---
 
-## 4. Design System
+## 4. Design System (Updated Phase 6A)
 
 ### Colour Palette (Patachitra Pigments)
 
 | Token | Hex | Role |
 | --- | --- | --- |
-| `--sankha` | `#EFEDE6` | Page ground (conch white) |
+| `--sankha` | `#EFEDE6` | Page ground (conch white) with subtle woven cloth grain |
 | `--hingula` | `#8E1F1B` | Signature colour, used as whole fields like the painted ground of a *pata* |
-| `--kala` | `#17120F` | Text and line work (lamp black) |
-| `--haritala` | `#D9A21B` | Small accent: active nav line, focus ring on dark. **Never** text on `--sankha`. |
+| `--kala` | `#17120F` | Lamp black: text, line work, and dark exhibition rooms |
+| `--haritala` | `#D9A21B` | Small accent: active nav line, floral border highlights, focus ring on dark. **Never** text on `--sankha`. |
 | `--neela` | `#1F2F5C` | Journal and secondary sections |
-| `--patra` | `#3F5A3A` | Tiny tags only |
+| `--patra` | `#3F5A3A` | Tiny tags and botanical border leaves only |
 
-- **Approximate visual balance**: 60 / 22 / 12 / 4 / 2.
-- **Forbidden surfaces**: No gradients, glassmorphism, neon, or soft-shadow cards. The artwork supplies all other colour.
-- **Reference images**: If provided, use only to tune warmth and proportion, never to copy layout.
+- **Field rhythm**: Alternate full fields of `--sankha` (with very subtle cloth grain), `--kala`, and `--hingula`. No two consecutive sections share a layout.
+- **Forbidden surfaces**: No glossy gradients, glassmorphism, neon, or soft-shadow SaaS cards. Subtle readability scrims on full-bleed photography are allowed solely for WCAG AA contrast.
 
 ### Typography
 
-- **Display & story headings**: `Eczar` (via `next/font/google`)
-- **Body & UI**: `Anek Latin` (via `next/font/google`)
-- **Accent script**: `Anek Odia` (via `next/font/google`)
-- **Scale & measure**: Fluid sizes with `clamp()`, body `17–18px`, measure `60–75ch`, **sentence case** throughout.
+- **Display & story headings**: `Eczar` (via `next/font/google`) — monumental scale `clamp(3rem, 8vw, 8rem)` for hero/exhibition display headlines with tight leading (`0.94–1.02`).
+- **Body & UI**: `Anek Latin` (via `next/font/google`), calm 17–18px, measure `60–75ch`, **sentence case** throughout.
+- **Accent script**: `Anek Odia` (via `next/font/google`).
 
-### Layout & Structural Motif
+### Layout & Signature 1: Three-Band Patachitra Border System
 
-- **Grid**: 12 columns desktop, 8 columns tablet, 4 columns mobile.
-- **Composition**: Asymmetric editorial composition; square-cornered artwork frames (`rounded-none`).
-- **One structural motif**: A double-rule frame inspired by the painted border of a *pata*, used **only** on the navbar, story view, and footer. Simple original SVG geometry — no fake traditional clip art.
+- **Grid**: 12 columns desktop, 8 columns tablet, 4 columns mobile. Asymmetric museum-exhibition composition; square-cornered artwork frames (`rounded-none`).
+- **Three-band border motif**: Replaces bare double CSS lines with a rich three-band *pata* border:
+  1. Outer rope / geometric bead-and-diamond band
+  2. Main floral creeper (*lata*) with lotus buds and curling vine
+  3. Thin inner line
+- Uses scanned strips from `/public/ornament` if present; otherwise clean repeatable SVG tiles with dedicated corner lotus medallions.
+- Used on: Hero frame, major section transitions, Navbar underside floral band, Story View frame, and Footer closing border.
 
 ### Banned Patterns
 
 - All-caps eyebrow labels
 - One coloured word in a headline
-- `01` / `02` / `03` numbering anywhere **except** the real making process on `/craft`
+- `01` / `02` / `03` numbering anywhere **except** the real making process
 - Identical rounded cards
 - Fade-up reveal on every section
 - Arrows appended to buttons
@@ -88,152 +97,64 @@ Authoritative project rules, anti-hallucination constraints, design system, and 
 
 ---
 
-## 5. Navigation & Footer
+## 5. Navigation & Footer (Updated Phase 6A)
 
 ### Navbar
 
-- **Desktop (`>= 1024px`)**: Floating bar inset `16–24px`, double-rule frame with notched corners (SVG or `clip-path`).
-  - Left: brand mark/title.
+- **Desktop (`>= 1024px`)**: Floating bar inset `16–24px`, crowned with clean framing and a continuous floral band underneath.
+  - Left: brand title.
   - Centre: `Home`, `Collection`, `The Craft`, `Our Story`, `Journal`.
   - Right: `Visit us` button.
-  - Hover & focus: one indicator slides between links (`Motion` `layoutId`).
-  - `Collection` opens a panel (`Sarees`, `Paintings`, each with an image slot); opens by hover, click, or keyboard; closes on `Esc` and delayed pointer leave.
+  - Hover & focus: one `--haritala` indicator slides between links (`Motion` `layoutId`).
+  - `Collection` opens a wide exhibition panel (`Sarees`, `Paintings`, each with a large artwork plate); opens by hover, click, or keyboard; closes on `Esc` and delayed pointer leave.
   - Compacts after scrolling; hides on scroll down past `400px`, returns on scroll up. Clear active state.
-- **Mobile & Tablet (`< 1024px`)**: Compact bar + menu button. Full-screen `--hingula` sheet unrolls from the top; large links stagger once; WhatsApp and call actions at the bottom; focus trap; stop Lenis while open.
+- **Mobile & Tablet (`< 1024px`)**: Compact bar with subtle floral band beneath + menu button. Full-screen `--hingula` sheet unrolls from the top; large links stagger once; WhatsApp and call actions at the bottom; focus trap; stop Lenis while open.
 
 ### Footer (Every Page)
 
-- Full `--hingula` field with the double-rule frame motif.
-- Contains brand, page links, contact info, and social links only if provided in `/content/site.ts`.
+- Full-bleed lamp-black `--kala` field (creating clean contrast below the `--hingula` Visit band) crowned by a full-width closing three-band Patachitra border.
+- Oversized monumental `Eczar` brand name spanning the top of the footer.
+- Page links, contact details, social links only when supplied, and a reference image credits list from `/content/credits.ts`.
 - Bottom row: copyright on the left; bottom right **exact string**:
   `Made by - Cynerza Systems Private Limited`
 
 ---
 
-## 6. Pages & Routes
+## 6. Pages & Routes (Home updated for Phase 6A)
 
-1. **Home (`/`)**:
-   - Hero: one real saree or painting in the frame beside the headline; the border draws once on load; no slider.
-   - Featured sarees (3–4, one large asymmetric lead).
-   - "Read a saree": live interactive example of motif hotspots.
-   - The craft in brief.
-   - Paintings strip.
-   - Visit the studio (hours and WhatsApp).
-2. **Collection (`/collection`)**:
-   - Tabs: `Sarees` (default) and `Paintings`.
-   - Theme filters appear **only** if content data defines themes.
-   - Editorial grid, no prices. Desktop hover shows a second image; tap/click opens the story.
-3. **Story View (`/collection/[slug]`) — Signature Feature**:
-   - **Desktop (`>= 1024px`)**: Saree image stays pinned left while its story unrolls on the right like a scroll.
-   - Chapters: *The tale*, *Read the motifs* (hotspots on the image; choosing one zooms to it), *Colours and cloth*, *The hands*, *Care*. A chapter renders **only** if it has data.
-   - **Mobile (`< 1024px`)**: Image first with pinch-zoom; tappable hotspots open a bottom sheet; chapters stacked below.
-   - Grid-to-story shared image transition via Motion, with a plain fallback.
-   - `"Enquire about this saree"` (or painting) opens WhatsApp with the piece name prefilled.
-4. **The Craft (`/craft`)**:
-   - Making process as a true sequence (editable steps in `/content`; do not assume silk is prepared like a cloth *patta*).
-   - Pigment swatches.
-   - Raghurajpur context (general tradition facts only).
-5. **Our Story (`/story`)**:
-   - Origin, people, workshop — strictly from `/content`.
-6. **Journal (`/journal` and `/journal/[slug]`)**:
-   - Editorial list and article template from local `/content/journal/` files.
-   - No invented posts; design a thoughtful empty state.
-7. **Visit & Contact (`/contact`)**:
-   - WhatsApp, call, email, address, hours; map only when coordinates are provided.
-   - Enquiry form (`name`, `phone`, `interest`, `message`) with validation.
-   - Submit opens WhatsApp (`https://wa.me/...`) with the composed message. Never show a fake "sent" confirmation.
-8. **Custom 404 (`app/not-found.tsx`)**:
-   - Editorial 404 page matching the design system.
+1. **Home (`/`) — In Order**:
+   1. **Hero (`100svh`)**: Large three-band framed saree artwork on `--sankha` with cloth grain; monumental `Eczar` headline overlapping the frame edge; border draws once on load; image settles from `scale: 1.06` to `1`.
+   2. **Look Closer (Signature 2)**: Full-bleed `--kala` sticky painting pinned while scroll glides across three details (face & gaze, painted border, fine brushwork) with short captions (`Motion` `useScroll` + `useTransform`). Shorter scroll track on mobile; three still cropped plates for `prefers-reduced-motion`. Keyboard jump buttons included.
+   3. **Sarees**: Large `3:4` portrait rail on `--sankha`; scroll-driven horizontal track on desktop (`useScroll` + `useTransform`), native snap-swipe on mobile; reduced-motion horizontal snap fallback.
+   4. **The hands**: Full-bleed studio brushwork photograph on `--kala` directly beside the ordered making process (`01`–`05`).
+   5. **Paintings**: Asymmetric museum gallery wall on `--sankha` with mixed frame sizes.
+   6. **Visit**: Full-bleed `--hingula` field separated by a three-band border, with studio address, hours, and WhatsApp CTA.
+2. **Collection (`/collection`)**: Tabs (`Sarees`, `Paintings`), editorial grid, no prices.
+3. **Story View (`/collection/[slug]`)**: Pinned three-band framed image desktop + unrolling story chapters; mobile pinch-zoom + hotspots + bottom sheet; WhatsApp enquiry.
+4. **The Craft (`/craft`)**: Making process sequence, pigments, Puri/Raghurajpur lineage.
+5. **Our Story (`/story`)**: Exhibition essay strictly from `/content/story.ts`.
+6. **Journal (`/journal` and `/journal/[slug]`)**: Local journal list, article template, and empty state.
+7. **Visit & Contact (`/contact`)**: Validated enquiry form opening WhatsApp; map only with coordinates.
+8. **Custom 404 (`app/not-found.tsx`)**.
 
 ---
 
 ## 7. Motion, Responsiveness & Quality Bar
 
-### Motion
+### Motion (Updated Phase 6A)
 
 - Lenis for wheel scrolling, native touch scrolling on phones, completely disabled under `prefers-reduced-motion`.
-- **Only these elements animate**:
-  1. Hero border draw (once on load)
-  2. Nav active/hover indicator (`layoutId`)
-  3. Mobile menu unroll (`clip-path`)
-  4. Story view scroll unroll
-  5. Grid-to-story shared image transition & hotspot zoom
-- Duration `150–600ms`. Only `transform` and `opacity` (plus `clip-path` for the unroll).
+- Authorised animations:
+  1. Hero border draw once on load + hero image settle (`scale: 1.06 → 1`)
+  2. Look Closer pinned scroll pan & zoom (`useScroll` + `useTransform`; 3 still crops under `prefers-reduced-motion`)
+  3. Sarees portrait rail desktop horizontal scroll (`useScroll` + `useTransform`; snap-scroll under `prefers-reduced-motion`)
+  4. Nav active/hover indicator (`layoutId`) & Collection panel reveal
+  5. Mobile menu unroll (`clip-path`)
+  6. Story view scroll unroll, grid-to-story transition & hotspot zoom
+- Only GPU-composited `transform`, `opacity`, `clip-path`, and SVG stroke draw (`pathLength`).
 
-### Responsive Design
+### Responsive Design & Quality Bar
 
-- Target breakpoints/widths: `360`, `390`, `768`, `1024`, `1280`, `1440`, `1920px`.
-- Zero horizontal scroll at `320px`.
-- Touch targets `>= 44px`.
-- Nothing available by hover only.
-- Test landscape phone orientations.
-- Pinned split layouts stack below `1024px`.
-- Respect safe-area insets (`env(safe-area-inset-*)`).
-
-### Quality Bar
-
-- WCAG 2.2 AA contrast across all surface/text pairs (note: never `--haritala` text on `--sankha`).
-- Full keyboard navigation and clearly visible focus rings (`--haritala` on dark fields, `--hingula`/`--kala` on light fields).
-- Semantic HTML landmarks, exactly one `<h1>` per page.
-- `next/image` with accurate `sizes` attributes.
-- Performance targets: LCP `< 2.5s`, CLS `< 0.1`.
-- Zero console errors; `next build` passes with strict TypeScript.
-
----
-
-## 8. Content Model
-
-All client data lives in `/content/`:
-
-- `/content/site.ts` — brand constant, contact (WhatsApp, phone, email, address, coordinates), studio hours, social links, studio copy slots.
-- `/content/sarees.ts` — array of `Saree` records.
-- `/content/paintings.ts` — array of `Painting` records.
-- `/content/craft.ts` & `/content/story.ts` — editable making process steps and KCC origin/workshop copy slots.
-- `/content/journal/` — local journal article files (empty by default until client supplies posts).
-
-### Core Saree Schema
-
-```ts
-export interface PieceImage {
-  src: string;
-  alt: string;
-  role: 'full' | 'pallu' | 'border' | 'detail';
-  aspectRatio?: string;
-}
-
-export interface MotifHotspot {
-  x: number; // percentage 0-100 set by client
-  y: number; // percentage 0-100 set by client
-  title: string;
-  meaning: string;
-}
-
-export interface PigmentInfo {
-  name: string;
-  source?: string;
-  swatchHex?: string;
-}
-
-export interface ArtisanCredit {
-  name: string;
-  village?: string;
-  consent: boolean;
-}
-
-export interface Saree {
-  slug: string;
-  name: string;
-  images: PieceImage[];
-  theme?: string;
-  tale?: string;
-  motifs?: MotifHotspot[];
-  fabric?: string;
-  colours?: PigmentInfo[];
-  artisan?: ArtisanCredit;
-  daysToMake?: number;
-  care?: string;
-}
-```
-
-- Render `artisan` **only** when `artisan.consent === true`.
-- Hotspot `x` and `y` are percentages supplied in `/content`; never guess or fabricate motif meanings.
+- Checked at `390`, `768`, `1440` (and zero horizontal scroll down to `320px`).
+- Touch targets `>= 44px`; full keyboard navigation; WCAG 2.2 AA contrast; `prefers-reduced-motion` honoured everywhere.
+- `next/image` with accurate `sizes` attributes; strict TypeScript; zero console errors.

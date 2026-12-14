@@ -7,12 +7,12 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useLenis } from 'lenis/react';
 import { ChevronDown, Menu, Phone, MessageCircle, X } from 'lucide-react';
-import PataFrame from './PataFrame';
+import PataBorderBand from './PataBorderBand';
 import ArtworkFrame from './ArtworkFrame';
 import { siteConfig } from '@/content/site';
 import { sarees } from '@/content/sarees';
 import { paintings } from '@/content/paintings';
-import { buildWhatsAppUrl, resolveConfirmedText } from '@/lib/content-helpers';
+import { buildWhatsAppUrl } from '@/lib/content-helpers';
 
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
@@ -22,7 +22,11 @@ const NAV_LINKS = [
   { href: '/journal', label: 'Journal' },
 ] as const;
 
-export default function SiteNavbar() {
+interface SiteNavbarProps {
+  ornamentStripUrl?: string | null;
+}
+
+export default function SiteNavbar({ ornamentStripUrl = null }: SiteNavbarProps) {
   const pathname = usePathname();
   const lenis = useLenis();
   const prefersReducedMotion = useReducedMotion();
@@ -163,59 +167,52 @@ export default function SiteNavbar() {
   };
 
   const sareePreviewImage = sarees[0]?.images[0] ?? {
-    src: '',
-    alt: 'Hand-painted Patachitra sarees showcase — photograph pending',
+    src: '/demo/hero-patachitra-saree.jpg',
+    alt: 'Reference Patachitra saree',
     role: 'full' as const,
     aspectRatio: '4 / 3',
+    isReferenceDemo: true,
   };
 
   const paintingPreviewImage = paintings[0]?.images[0] ?? {
-    src: '',
-    alt: 'Hand-painted Patachitra paintings showcase — photograph pending',
+    src: '/demo/look-closer-pata.jpg',
+    alt: 'Reference Patachitra cloth painting',
     role: 'full' as const,
     aspectRatio: '4 / 3',
+    isReferenceDemo: true,
   };
 
   const whatsappUrl = buildWhatsAppUrl(
     siteConfig.contact.whatsappNumber,
     `Hello ${siteConfig.brandName}, I would like to enquire about your Patachitra collection.`
   );
-  const phoneResolved = resolveConfirmedText(
-    siteConfig.contact.phoneDisplay,
-    'Phone number'
-  );
 
   return (
     <header
       className="fixed top-0 left-0 right-0 z-40 transition-transform duration-300 ease-out pt-safe"
       style={{
-        transform: isHidden ? 'translateY(-130%)' : 'translateY(0)',
+        transform: isHidden ? 'translateY(-135%)' : 'translateY(0)',
       }}
       onFocusCapture={() => setIsHidden(false)}
     >
-      {/* Desktop floating notched double-rule bar (>= 1024px) */}
+      {/* Desktop floating bar (>= 1024px) with floral Patachitra band underneath */}
       <div
         ref={navContainerRef}
         className={`hidden lg:block px-4 xl:px-6 transition-[padding] duration-200 ${
-          isCompact ? 'pt-3' : 'pt-5'
+          isCompact ? 'pt-2.5' : 'pt-4'
         }`}
       >
         <div className="mx-auto max-w-[1392px]">
-          <PataFrame
-            tone="dark"
-            notch={8}
-            insetGap={5}
-            className="bg-sankha"
-          >
+          <div className="border border-kala/85 bg-sankha">
             <div
-              className={`flex items-center justify-between gap-6 px-7 transition-[padding] duration-200 ${
-                isCompact ? 'py-2.5' : 'py-3.5'
+              className={`flex items-center justify-between gap-8 px-7 transition-[padding] duration-200 ${
+                isCompact ? 'py-2' : 'py-3'
               }`}
             >
               {/* Zone 1: Brand left */}
               <Link
                 href="/"
-                className="font-display text-lg font-medium tracking-tight text-kala whitespace-nowrap shrink-0 hover:text-hingula transition-colors"
+                className="font-display text-lg font-medium tracking-tight text-kala whitespace-nowrap shrink-0 transition-colors hover:text-hingula"
               >
                 {siteConfig.brandName}
               </Link>
@@ -289,7 +286,7 @@ export default function SiteNavbar() {
                                 setCollectionOpen(true);
                               }
                             }}
-                            className="inline-flex h-7 w-7 items-center justify-center text-kala hover:text-hingula transition-colors"
+                            className="inline-flex h-7 w-7 items-center justify-center text-kala transition-colors hover:text-hingula"
                           >
                             <ChevronDown
                               className={`h-4 w-4 transition-transform duration-200 ${
@@ -336,7 +333,7 @@ export default function SiteNavbar() {
                 })}
               </nav>
 
-              {/* Zone 3: Visit us button right (no appended arrow) */}
+              {/* Zone 3: Visit us button right */}
               <div className="shrink-0">
                 <Link
                   href="/contact"
@@ -346,9 +343,16 @@ export default function SiteNavbar() {
                 </Link>
               </div>
             </div>
-          </PataFrame>
 
-          {/* Collection dropdown panel (Sarees & Paintings, each with image slot) */}
+            {/* Floral Patachitra creeper band directly underneath the bar */}
+            <PataBorderBand
+              tone="light"
+              density="compact"
+              scannedStripUrl={ornamentStripUrl}
+            />
+          </div>
+
+          {/* Wide Collection exhibition panel with large artwork plates */}
           <AnimatePresence>
             {collectionOpen && (
               <motion.div
@@ -356,79 +360,84 @@ export default function SiteNavbar() {
                 initial={
                   prefersReducedMotion
                     ? { opacity: 1 }
-                    : { opacity: 0, y: -6 }
+                    : { opacity: 0, y: -8 }
                 }
                 animate={{ opacity: 1, y: 0 }}
                 exit={
                   prefersReducedMotion
                     ? { opacity: 0 }
-                    : { opacity: 0, y: -6 }
+                    : { opacity: 0, y: -8 }
                 }
-                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 onMouseEnter={openCollectionWithCancel}
                 onMouseLeave={scheduleCollectionClose}
-                className="mx-auto mt-2 max-w-[760px] border border-kala/25 bg-sankha p-6"
+                className="mx-auto mt-2 max-w-[1040px] border border-kala/85 bg-sankha"
               >
-                <div className="grid grid-cols-2 gap-6">
+                <div className="grid grid-cols-2 divide-x divide-kala/15">
                   <Link
                     href="/collection?tab=sarees"
                     onClick={() => setCollectionOpen(false)}
-                    className="group block focus-visible:outline-2"
+                    className="group block p-6 xl:p-7 focus-visible:outline-2"
                   >
                     <ArtworkFrame
                       image={sareePreviewImage}
-                      aspectRatio="16 / 10"
-                      sizes="340px"
-                      compact
-                      className="transition-opacity duration-200 group-hover:opacity-90"
+                      aspectRatio="4 / 3"
+                      sizes="480px"
+                      imageClassName="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
-                    <div className="mt-3 flex items-baseline justify-between gap-2">
-                      <span className="font-display text-xl text-kala group-hover:text-hingula transition-colors">
+                    <div className="mt-4 flex items-baseline justify-between gap-3">
+                      <span className="font-display text-2xl xl:text-3xl leading-tight text-kala transition-colors group-hover:text-hingula">
                         Sarees
                       </span>
                       <span className="text-sm text-kala-muted">
                         Primary collection
                       </span>
                     </div>
-                    <p className="mt-1 text-sm text-kala-muted leading-snug">
-                      Hand-painted Patachitra drapes with readable motif stories.
+                    <p className="mt-1.5 text-sm text-kala-muted leading-relaxed">
+                      Hand-painted Patachitra drapes that open into motif-by-motif stories.
                     </p>
                   </Link>
 
                   <Link
                     href="/collection?tab=paintings"
                     onClick={() => setCollectionOpen(false)}
-                    className="group block focus-visible:outline-2"
+                    className="group block p-6 xl:p-7 focus-visible:outline-2"
                   >
                     <ArtworkFrame
                       image={paintingPreviewImage}
-                      aspectRatio="16 / 10"
-                      sizes="340px"
-                      compact
-                      className="transition-opacity duration-200 group-hover:opacity-90"
+                      aspectRatio="4 / 3"
+                      sizes="480px"
+                      imageClassName="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
-                    <div className="mt-3 flex items-baseline justify-between gap-2">
-                      <span className="font-display text-xl text-kala group-hover:text-hingula transition-colors">
+                    <div className="mt-4 flex items-baseline justify-between gap-3">
+                      <span className="font-display text-2xl xl:text-3xl leading-tight text-kala transition-colors group-hover:text-hingula">
                         Paintings
                       </span>
                       <span className="text-sm text-kala-muted">
-                        Framed & scroll works
+                        Cloth patas & scrolls
                       </span>
                     </div>
-                    <p className="mt-1 text-sm text-kala-muted leading-snug">
-                      Patachitra compositions for walls and collectors.
+                    <p className="mt-1.5 text-sm text-kala-muted leading-relaxed">
+                      Archival Patachitra compositions painted for walls and private collections.
                     </p>
                   </Link>
                 </div>
+
+                <PataBorderBand
+                  tone="light"
+                  density="compact"
+                  flip
+                  scannedStripUrl={ornamentStripUrl}
+                />
               </motion.div>
             )}
           </AnimatePresence>
         </div>
       </div>
 
-      {/* Mobile & Tablet compact bar (< 1024px) */}
-      <div className="lg:hidden border-b border-kala/15 bg-sankha px-4">
-        <div className="flex min-h-[56px] items-center justify-between gap-3">
+      {/* Mobile & Tablet compact bar (< 1024px) with floral band underneath */}
+      <div className="lg:hidden bg-sankha">
+        <div className="flex min-h-[54px] items-center justify-between gap-3 px-4">
           <Link
             href="/"
             aria-label={siteConfig.brandName}
@@ -459,7 +468,7 @@ export default function SiteNavbar() {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.2 }}
-                      className="fixed inset-0 z-50 bg-kala/50 lg:hidden"
+                      className="fixed inset-0 z-50 bg-kala/60 lg:hidden"
                     />
                   </Dialog.Overlay>
 
@@ -491,24 +500,32 @@ export default function SiteNavbar() {
                         Site navigation menu
                       </Dialog.Title>
                       <Dialog.Description className="sr-only">
-                        Navigate between pages of {siteConfig.brandName} or contact the Bhubaneswar studio.
+                        Navigate between pages of {siteConfig.brandName} or
+                        contact the Bhubaneswar studio.
                       </Dialog.Description>
 
-                      {/* Sheet top bar */}
-                      <div className="flex min-h-[56px] items-center justify-between border-b border-sankha/20 px-4">
-                        <span className="font-display text-lg text-sankha">
-                          {siteConfig.shortMark}
-                        </span>
-                        <Dialog.Close asChild>
-                          <button
-                            type="button"
-                            aria-label="Close menu"
-                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-3 text-base font-medium text-sankha"
-                          >
-                            <span>Close</span>
-                            <X className="h-5 w-5" aria-hidden="true" />
-                          </button>
-                        </Dialog.Close>
+                      <div>
+                        {/* Sheet top bar */}
+                        <div className="flex min-h-[56px] items-center justify-between px-4">
+                          <span className="font-display text-lg text-sankha">
+                            {siteConfig.shortMark}
+                          </span>
+                          <Dialog.Close asChild>
+                            <button
+                              type="button"
+                              aria-label="Close menu"
+                              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-3 text-base font-medium text-sankha"
+                            >
+                              <span>Close</span>
+                              <X className="h-5 w-5" aria-hidden="true" />
+                            </button>
+                          </Dialog.Close>
+                        </div>
+                        <PataBorderBand
+                          tone="hingula"
+                          density="compact"
+                          scannedStripUrl={ornamentStripUrl}
+                        />
                       </div>
 
                       {/* Large links stagger once */}
@@ -537,19 +554,19 @@ export default function SiteNavbar() {
                                   : 0.08 + idx * 0.045,
                                 ease: [0.22, 1, 0.36, 1],
                               }}
-                              className="border-b border-sankha/15"
+                              className="border-b border-sankha/18"
                             >
                               <Link
                                 href={item.href}
                                 onClick={() => setMobileOpen(false)}
                                 aria-current={active ? 'page' : undefined}
-                                className="flex min-h-[56px] items-center justify-between py-2 font-display text-3xl text-sankha"
+                                className="flex min-h-[58px] items-center justify-between py-2 font-display text-3xl text-sankha"
                               >
                                 <span>{item.label}</span>
                                 {active && (
                                   <span
                                     aria-hidden="true"
-                                    className="h-0.5 w-6 bg-haritala"
+                                    className="h-0.5 w-7 bg-haritala"
                                   />
                                 )}
                               </Link>
@@ -581,7 +598,7 @@ export default function SiteNavbar() {
                           {siteConfig.contact.phoneHref ? (
                             <a
                               href={`tel:${siteConfig.contact.phoneHref}`}
-                              className="inline-flex min-h-[48px] items-center justify-center gap-2 border border-sankha/60 px-4 py-3 text-base font-medium text-sankha"
+                              className="inline-flex min-h-[48px] items-center justify-center gap-2 border border-sankha/65 px-4 py-3 text-base font-medium text-sankha"
                             >
                               <Phone
                                 className="h-4 w-4 shrink-0"
@@ -589,19 +606,19 @@ export default function SiteNavbar() {
                               />
                               <span>Call studio</span>
                             </a>
-                          ) : phoneResolved ? (
+                          ) : (
                             <Link
                               href="/contact"
                               onClick={() => setMobileOpen(false)}
-                              className="inline-flex min-h-[48px] items-center justify-center gap-2 border border-sankha/45 px-4 py-3 text-sm text-sankha/90"
+                              className="inline-flex min-h-[48px] items-center justify-center gap-2 border border-sankha/60 px-4 py-3 text-base font-medium text-sankha"
                             >
                               <Phone
                                 className="h-4 w-4 shrink-0"
                                 aria-hidden="true"
                               />
-                              <span>{phoneResolved.text}</span>
+                              <span>Contact studio</span>
                             </Link>
-                          ) : null}
+                          )}
                         </div>
                       </div>
                     </motion.div>
@@ -611,6 +628,13 @@ export default function SiteNavbar() {
             </AnimatePresence>
           </Dialog.Root>
         </div>
+
+        {/* Continuous compact floral band under mobile header */}
+        <PataBorderBand
+          tone="light"
+          density="compact"
+          scannedStripUrl={ornamentStripUrl}
+        />
       </div>
     </header>
   );

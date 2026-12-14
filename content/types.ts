@@ -1,12 +1,27 @@
 export type ImageRole = 'full' | 'pallu' | 'border' | 'detail';
 
 export interface PieceImage {
-  /** Leave empty until real client photography is supplied; renders a labelled placeholder frame. */
+  /** Local /public/demo/... path during preview, or verified client photography path for release. */
   src: string;
   alt: string;
   role: ImageRole;
   /** CSS aspect ratio string, e.g. "3 / 4", "4 / 3", "16 / 10", "1 / 1" */
   aspectRatio?: string;
+  /** True when the image is a preview reference asset from /public/demo (not KCC's own photography). */
+  isReferenceDemo?: boolean;
+  /** Optional focal point for CSS object-position, e.g. "50% 30%". */
+  objectPosition?: string;
+}
+
+export interface DemoImageCredit {
+  id: string;
+  src: string;
+  title: string;
+  author: string;
+  license: string;
+  source: string;
+  notice: 'Reference image, not KCC work';
+  demo: true;
 }
 
 export interface MotifHotspot {
@@ -46,6 +61,8 @@ export interface Saree {
   daysToMake?: number;
   care?: string;
   featured?: boolean;
+  /** Flagged true while sample preview copy or reference photography is in use. */
+  demo?: boolean;
 }
 
 export interface Painting {
@@ -64,6 +81,8 @@ export interface Painting {
   daysToMake?: number;
   care?: string;
   featured?: boolean;
+  /** Flagged true while sample preview copy or reference photography is in use. */
+  demo?: boolean;
 }
 
 export type CollectionPiece =
@@ -90,6 +109,8 @@ export interface SiteConfig {
   heroPieceSlug: string;
   featuredReadSareeSlug: string;
   studioNote: string;
+  /** True while preview sample fields remain in SiteConfig. Must be false for production release. */
+  demo?: boolean;
   contact: {
     /** Digits only with country code, e.g. "919876543210". Empty until confirmed. */
     whatsappNumber: string;
@@ -112,6 +133,7 @@ export interface CraftProcessStep {
   mediumNote: string;
   description: string;
   image: PieceImage;
+  demo?: boolean;
 }
 
 export interface TraditionalPigment {
@@ -127,6 +149,7 @@ export interface StorySection {
   heading: string;
   body: string;
   image?: PieceImage;
+  demo?: boolean;
 }
 
 export interface JournalEntry {
@@ -137,4 +160,5 @@ export interface JournalEntry {
   author?: string;
   coverImage?: PieceImage;
   paragraphs: string[];
+  demo?: boolean;
 }
