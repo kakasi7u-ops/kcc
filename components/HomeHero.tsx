@@ -41,10 +41,10 @@ export default function HomeHero({
       className="relative flex min-h-[calc(100svh-70px)] lg:min-h-[calc(100svh-98px)] items-center py-6 sm:py-8 lg:py-10"
     >
       <div className="mx-auto w-full max-w-[1392px] px-4 sm:px-6 lg:px-8">
-        <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-0">
-          {/* Framed Artwork: leads visually on right 7 columns on desktop, top plate on mobile */}
-          <div className="order-1 lg:order-2 lg:col-start-6 lg:col-span-7 lg:row-start-1">
-            <div className="mx-auto w-full max-w-[540px] lg:ml-auto lg:mr-0 lg:max-w-[680px]">
+        <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+          {/* Framed Artwork: leads visually on right 6 columns on desktop, top plate on mobile */}
+          <div className="order-1 lg:order-2 lg:col-span-6">
+            <div className="mx-auto w-full max-w-[540px] lg:ml-auto lg:mr-0 lg:max-w-[620px]">
               <PataFrame
                 tone="dark"
                 animateOnce
@@ -71,7 +71,7 @@ export default function HomeHero({
                       alt={heroImage.alt}
                       fill
                       priority
-                      sizes="(max-width: 1024px) 92vw, 640px"
+                      sizes="(max-width: 1024px) 92vw, 600px"
                       referrerPolicy="no-referrer"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                     />
@@ -97,10 +97,10 @@ export default function HomeHero({
             </div>
           </div>
 
-          {/* Monumental Typography Column: overlaps the left edge of the framed artwork */}
-          <div className="order-2 lg:order-1 lg:col-start-1 lg:col-span-8 lg:row-start-1 relative z-20 flex flex-col justify-between lg:pointer-events-none">
+          {/* Monumental Typography Column: crisp hierarchy beside the framed artwork with zero cutout overlap */}
+          <div className="order-2 lg:order-1 lg:col-span-6 relative z-10 flex flex-col justify-between">
             {/* Quiet Odia accent & Bhubaneswar dateline */}
-            <div className="flex items-baseline gap-4 lg:mb-6 lg:max-w-[360px] border-b border-kala/20 pb-3 lg:pointer-events-auto">
+            <div className="flex items-baseline gap-4 lg:mb-6 lg:max-w-[360px] border-b border-kala/20 pb-3">
               <span
                 className="font-odia text-2xl sm:text-3xl text-hingula"
                 lang="or"
@@ -112,8 +112,8 @@ export default function HomeHero({
               </span>
             </div>
 
-            {/* Overlapping Eczar headline slab breaking across the frame edge */}
-            <div className="mt-4 lg:mt-0 relative z-20 surface-sankha-grain pt-2 pb-2 lg:py-4 lg:pr-8 lg:pointer-events-auto lg:w-fit lg:max-w-[780px]">
+            {/* Monumental Eczar headline */}
+            <div className="mt-4 lg:mt-0">
               <h1
                 id="home-hero-heading"
                 className="font-display text-[length:var(--text-display-hero)] leading-[0.94] tracking-[-0.025em] text-kala"
@@ -122,8 +122,8 @@ export default function HomeHero({
               </h1>
             </div>
 
-            {/* Calm body copy & primary actions tucked cleanly into left 5 columns */}
-            <div className="mt-4 lg:mt-8 lg:max-w-[430px] lg:pointer-events-auto">
+            {/* Calm body copy & primary actions */}
+            <div className="mt-5 lg:mt-8 max-w-[460px]">
               <p className="text-base sm:text-lg leading-relaxed text-kala-muted">
                 {intro}
               </p>

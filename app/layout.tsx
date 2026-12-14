@@ -4,7 +4,6 @@ import './globals.css';
 import SmoothScrollProvider from '@/components/SmoothScrollProvider';
 import SiteNavbar from '@/components/SiteNavbar';
 import SiteFooter from '@/components/SiteFooter';
-import DemoPreviewBadge from '@/components/DemoPreviewBadge';
 import { siteConfig } from '@/content/site';
 import {
   assertNoDemoContentForRelease,
@@ -84,12 +83,14 @@ export default function RootLayout({
           Skip to main content
         </a>
         <SmoothScrollProvider>
-          <SiteNavbar ornamentStripUrl={ornaments.horizontalStripUrl} />
+          <SiteNavbar
+            ornamentStripUrl={ornaments.horizontalStripUrl}
+            showDemoBadge={showDemoBadge}
+          />
           <main id="main-content" className="flex-1 pt-[70px] lg:pt-[98px]">
             {children}
           </main>
           <SiteFooter ornamentStripUrl={ornaments.horizontalStripUrl} />
-          {showDemoBadge && <DemoPreviewBadge />}
         </SmoothScrollProvider>
       </body>
     </html>

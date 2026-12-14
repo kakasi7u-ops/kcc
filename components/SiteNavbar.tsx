@@ -9,6 +9,7 @@ import { useLenis } from 'lenis/react';
 import { ChevronDown, Menu, Phone, MessageCircle, X } from 'lucide-react';
 import PataBorderBand from './PataBorderBand';
 import ArtworkFrame from './ArtworkFrame';
+import DemoPreviewBadge from './DemoPreviewBadge';
 import { siteConfig } from '@/content/site';
 import { sarees } from '@/content/sarees';
 import { paintings } from '@/content/paintings';
@@ -24,9 +25,13 @@ const NAV_LINKS = [
 
 interface SiteNavbarProps {
   ornamentStripUrl?: string | null;
+  showDemoBadge?: boolean;
 }
 
-export default function SiteNavbar({ ornamentStripUrl = null }: SiteNavbarProps) {
+export default function SiteNavbar({
+  ornamentStripUrl = null,
+  showDemoBadge = false,
+}: SiteNavbarProps) {
   const pathname = usePathname();
   const lenis = useLenis();
   const prefersReducedMotion = useReducedMotion();
@@ -209,13 +214,16 @@ export default function SiteNavbar({ ornamentStripUrl = null }: SiteNavbarProps)
                 isCompact ? 'py-2' : 'py-3'
               }`}
             >
-              {/* Zone 1: Brand left */}
-              <Link
-                href="/"
-                className="font-display text-lg font-medium tracking-tight text-kala whitespace-nowrap shrink-0 transition-colors hover:text-hingula"
-              >
-                {siteConfig.brandName}
-              </Link>
+              {/* Zone 1: Brand left (+ subtle preview badge when demo content exists) */}
+              <div className="flex items-center gap-3 shrink-0">
+                <Link
+                  href="/"
+                  className="font-display text-lg font-medium tracking-tight text-kala whitespace-nowrap transition-colors hover:text-hingula"
+                >
+                  {siteConfig.brandName}
+                </Link>
+                {showDemoBadge && <DemoPreviewBadge />}
+              </div>
 
               {/* Zone 2: Centered links with single Motion layoutId indicator */}
               <nav
@@ -438,14 +446,17 @@ export default function SiteNavbar({ ornamentStripUrl = null }: SiteNavbarProps)
       {/* Mobile & Tablet compact bar (< 1024px) with floral band underneath */}
       <div className="lg:hidden bg-sankha">
         <div className="flex min-h-[54px] items-center justify-between gap-3 px-4">
-          <Link
-            href="/"
-            aria-label={siteConfig.brandName}
-            className="font-display text-xl font-medium text-kala whitespace-nowrap shrink-0"
-          >
-            <span className="sm:hidden">{siteConfig.shortMark}</span>
-            <span className="hidden sm:inline">{siteConfig.brandName}</span>
-          </Link>
+          <div className="flex items-center gap-2.5 min-w-0">
+            <Link
+              href="/"
+              aria-label={siteConfig.brandName}
+              className="font-display text-xl font-medium text-kala whitespace-nowrap shrink-0"
+            >
+              <span className="sm:hidden">{siteConfig.shortMark}</span>
+              <span className="hidden sm:inline">{siteConfig.brandName}</span>
+            </Link>
+            {showDemoBadge && <DemoPreviewBadge />}
+          </div>
 
           <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
             <Dialog.Trigger asChild>

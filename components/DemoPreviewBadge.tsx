@@ -1,17 +1,15 @@
 import Link from 'next/link';
 
 /**
- * Single small preview-only badge shown while any `demo: true` content
+ * Small preview-only badge shown while any `demo: true` content
  * or /public/demo reference imagery remains in /content.
- * Anchored bottom-center so it never collides with bottom-left dev tools
- * or bottom-right caption links and footer credits. Links to Reference credits.
+ * Rendered inline inside the header bar so it never overlaps page copy or artwork.
  */
 export default function DemoPreviewBadge() {
   return (
     <Link
       href="#reference-credits"
-      data-surface="dark"
-      className="surface-dark fixed bottom-3 left-1/2 -translate-x-1/2 z-30 inline-flex items-center border border-haritala/80 bg-kala/92 px-2.5 py-1 text-xs font-medium tracking-normal text-sankha transition-colors hover:bg-hingula"
+      className="inline-flex items-center border border-haritala bg-kala px-2 py-0.5 text-[11px] font-medium leading-tight tracking-normal text-sankha whitespace-nowrap shrink-0 transition-colors hover:bg-hingula"
     >
       Demo content
     </Link>
