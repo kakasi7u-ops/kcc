@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+:root {
+  /* Patachitra Pigment Palette */
+  --sankha: #EFEDE6;
+  --sankha-deep: #E5E1D6;
+  --hingula: #8E1F1B;
+  --hingula-deep: #731814;
+  --kala: #17120F;
+  --kala-muted: #524842;
+  --kala-rule: rgba(23, 18, 15, 0.22);
+  --sankha-rule: rgba(239, 237, 230, 0.28);
+  --haritala: #D9A21B;
+  --neela: #1F2F5C;
+  --neela-deep: #172347;
+  --patra: #3F5A3A;
+
+  /* Fluid Type Scale */
+  --text-display: clamp(2.25rem, 4.4vw, 4rem);
+  --text-h1-inner: clamp(2rem, 3.6vw, 3.25rem);
+  --text-h2: clamp(1.5rem, 2.5vw, 2.25rem);
+  --text-h3: clamp(1.2rem, 1.6vw, 1.5rem);
+  --text-body: clamp(1.0625rem, 0.98rem + 0.25vw, 1.125rem);
+  --text-small: 0.9375rem;
+  --text-caption: 0.875rem;
+
+  /* Editorial Grid Tokens (4 mobile / 8 tablet / 12 desktop) */
+  --grid-max-width: 1392px;
+  --grid-gutter: 1.5rem;
+  --grid-columns: 4;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --grid-columns: 8;
+    --grid-gutter: 1.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --grid-columns: 12;
+    --grid-gutter: 2rem;
+  }
+}
+
+.kcc-container {
+  width: 100%;
+  max-width: var(--grid-max-width);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .kcc-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kcc-container {
+    padding-inline: 2rem;
+  }
+}
+
+.kcc-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+}
+
+@theme inline {
+  --font-display: var(--font-eczar), Georgia, serif;
+  --font-sans: var(--font-anek-latin), system-ui, -apple-system, sans-serif;
+  --font-odia: var(--font-anek-odia), var(--font-anek-latin), sans-serif;
+
+  --color-sankha: var(--sankha);
+  --color-sankha-deep: var(--sankha-deep);
+  --color-hingula: var(--hingula);
+  --color-hingula-deep: var(--hingula-deep);
+  --color-kala: var(--kala);
+  --color-kala-muted: var(--kala-muted);
+  --color-haritala: var(--haritala);
+  --color-neela: var(--neela);
+  --color-neela-deep: var(--neela-deep);
+  --color-patra: var(--patra);
+}
+
+html {
+  background-color: var(--sankha);
+  color: var(--kala);
+  overflow-x: clip;
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--sankha);
+  color: var(--kala);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  font-weight: 500;
+}
+
+.font-odia {
+  font-family: var(--font-odia);
+}
+
+.prose-measure {
+  max-width: 68ch;
+}
+
+/* Accessible focus rings: dark-on-light uses hingula/kala; light-on-dark uses haritala */
+:focus-visible {
+  outline: 2px solid var(--hingula);
+  outline-offset: 3px;
+}
+
+.surface-dark :focus-visible,
+[data-surface="dark"] :focus-visible {
+  outline: 2px solid var(--haritala);
+  outline-offset: 3px;
+}
+
+/* Safe area helpers */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  background-color: var(--kala);
+  color: var(--sankha);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.9375rem;
+  border: 2px solid var(--haritala);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
